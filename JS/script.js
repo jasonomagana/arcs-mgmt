@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderLocations();
     renderEmployeeResources();
     initScrollReveal();
+    initSnowfall();
 });
 
 function initMobileMenu() {
@@ -88,6 +89,145 @@ function initMobileDropdown() {
 
 let currentLanguage = localStorage.getItem('arcsLanguage') || 'en';
 
+const locations = [
+    {
+        name: 'Lake Arrowhead',
+        address: '28200 Highway 189',
+        city: 'Lake Arrowhead',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/arPWSH6bPwJi6wqa6'
+    },
+    {
+        name: 'Big Bear',
+        address: '41412 Big Bear Blvd',
+        city: 'Big Bear',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/LydPg8w9toAxDQwP8'
+    },
+    {
+        name: 'Crestline',
+        address: '24078 Lake Drive',
+        city: 'Crestline',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/C4SaZ9YDhYHioUZR9'
+    },
+    {
+        name: 'Highland',
+        address: '27774 Base Line St',
+        city: 'Highland',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/rTmvZhE2LMaLeXwC9'
+    },
+    {
+        name: 'Colton',
+        address: '1201 S Mt Vernon Ave',
+        city: 'Colton',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/EHdUZAuwfXUXEn3t9'
+    },
+    {
+        name: 'Colton',
+        address: '225 W Valley Blvd',
+        city: 'Colton',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/hwgWirjii8KN4nJo9'
+    },
+    {
+        name: 'Riverside',
+        address: '2246 Iowa Ave',
+        city: 'Riverside',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/uxC1C91pxMRzvo6j6'
+    },
+    {
+        name: 'Perris',
+        address: '1675 N Perris Blvd',
+        city: 'Perris',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/sDUTCRPBYtwjt3HH6'
+    },
+    {
+        name: 'Perris',
+        address: '1800 N Perris Blvd',
+        city: 'Perris',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/PZrJVzxJsWwfNBYQ9',
+        insideWalmart: true
+    },
+    {
+        name: 'Perris',
+        address: '64 E. Ramona Expy',
+        city: 'Perris',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/2hfEWbMcPNuxwpxM9'
+    },
+    {
+        name: 'San Jacinto',
+        address: '611 N. State St',
+        city: 'San Jacinto',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/TUgTz8SJTHqsqYFB9'
+    },
+    {
+        name: 'San Jacinto',
+        address: '1861 S San Jacinto',
+        city: 'San Jacinto',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/emAgTUdn91HCA3Fq7',
+        insideWalmart: true
+    },
+    {
+        name: 'San Jacinto',
+        address: '528 W Ramona Expy',
+        city: 'San Jacinto',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/aUg784MrvX5327fs6'
+    },
+    {
+        name: 'Beaumont',
+        address: '1492 2nd St',
+        city: 'Beaumont',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/1LURw9FmBJYuvZpF7'
+    },
+    {
+        name: 'Hemet',
+        address: '1231 S Sanderson Ave',
+        city: 'Hemet',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/SUjf7DYwwBfheZcg7',
+        insideWalmart: true
+    },
+    {
+        name: 'Hemet',
+        address: '1855 E Florida Ave',
+        city: 'Hemet',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/tFh4hjzgqzSYNNG36'
+    },
+    {
+        name: 'Hemet',
+        address: '2321 W Florida Ave',
+        city: 'Hemet',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/xxPB1FRwsK7F2gjd9'
+    },
+    {
+        name: 'Hemet',
+        address: '290 W Stetson Ave',
+        city: 'Hemet',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/fQ7zUkbhxdF63Vxw6'
+    },
+    {
+        name: 'Hemet',
+        address: '1106 S. Sanderson Ave',
+        city: 'Hemet',
+        state: 'CA',
+        mapLink: 'https://maps.app.goo.gl/uDxbuD2k2nt3sQ9eA'
+    }
+];
+
 const translations = {
     en: {
         nav: {
@@ -105,14 +245,14 @@ const translations = {
             title: 'Growing teams. Serving communities. Building better restaurants.',
             locationsButton: 'View Locations',
             careersButton: 'Careers',
-            cardOne: '18 Restaurants & Growing',
+            cardOne: `${locations.length} Restaurants & Growing`,
             cardTwo: 'Proudly Serving 2 Counties',
             cardThree: 'Team Growth'
             },
             locations: {
             eyebrow: 'Our Restaurants',
             heading: 'Proudly serving Riverside & San Bernardino',
-            description: 'ARCS Restaurant Management proudly operates 18 restaurants across Riverside and San Bernardino. Our teams are focused on service, speed, quality, and operational excellence — building stronger restaurants and better guest experiences in every community we serve.'
+            description: `ARCS Restaurant Management proudly operates ${locations.length} restaurants across Riverside and San Bernardino. Our teams are focused on service, speed, quality, and operational excellence — building stronger restaurants and better guest experiences in every community we serve.`
             },
             careers: {
             eyebrow: 'Career Opportunities',
@@ -232,14 +372,14 @@ const translations = {
             title: 'Creciendo equipos. Mejorando restaurantes.',
             locationsButton: 'Ver Ubicaciones',
             careersButton: 'Empleos',
-            cardOne: '18 Restaurantes y Creciendo',
+            cardOne: `${locations.length} Restaurantes y Creciendo`,
             cardTwo: 'Orgullosamente Sirviendo 2 Condados',
             cardThree: 'Crecimiento del Equipo'
             },
             locations: {
             eyebrow: 'Nuestros Restaurantes',
             heading: 'Orgullosos de servir a los condados de Riverside y San Bernardino',
-            description: 'ARCS Restaurant Management se enorgullece de operar 18 restaurantes en Riverside y San Bernardino. Nuestros equipos se centran en el servicio, la rapidez, la calidad y la excelencia operativa, con el objetivo de fortalecer nuestros restaurantes y ofrecer una mejor experiencia a los clientes en cada comunidad en la que prestamos servicio.'
+            description: `ARCS Restaurant Management se enorgullece de operar ${locations.length} en Riverside y San Bernardino. Nuestros equipos se centran en el servicio, la rapidez, la calidad y la excelencia operativa, con el objetivo de fortalecer nuestros restaurantes y ofrecer una mejor experiencia a los clientes en cada comunidad en la que prestamos servicio.`
             },
             careers: {
             eyebrow: 'Oportunidades Profesionales',
@@ -382,16 +522,16 @@ const announcements = [
             es: 'Ya Abrimos'
         },
         title: {
-            en: 'Our New San Jacinto Location Is Now Open',
-            es: 'Nuestra Nueva Ubicación en San Jacinto Ya Está Abierta'
+            en: 'Our New Hemet Location Is Now Open',
+            es: 'Nuestra Nueva Ubicación en Hemet Ya Está Abierta'
         },
         message: {
-            en: 'We are excited to continue growing our team and serving more guests in the San Jacinto community.',
-            es: 'Estamos emocionados de seguir creciendo nuestro equipo y atendiendo a más clientes en la comunidad de San Jacinto.'
+            en: 'We are excited to continue growing our team and serving more guests in the Hemet community.',
+            es: 'Estamos emocionados de seguir creciendo nuestro equipo y atendiendo a más clientes en la comunidad de Hemet.'
         },
         location: {
-            en: 'Now Open • San Jacinto, CA',
-            es: 'Ya Abrimos • San Jacinto, CA'
+            en: 'Now Open • Hemet, CA',
+            es: 'Ya Abrimos • Hemet, CA'
         }
     },
     {
@@ -400,8 +540,8 @@ const announcements = [
             es: 'Crecimiento Comunitario'
         },
         title: {
-            en: '18 Restaurants Across Riverside & San Bernardino',
-            es: '18 restaurantes en Riverside y San Bernardino'
+            en: `${locations.length} Across Riverside & San Bernardino`,
+            es: `${locations.length} en Riverside y San Bernardino`
         },
         message: {
             en: 'ARCS Restaurant Management continues to grow across Southern California while serving local communities with operational excellence and strong team leadership.',
@@ -414,20 +554,20 @@ const announcements = [
     },
     {
         badge: {
-            en: 'Operational Excellence',
-            es: 'Excelencia Operacional'
+            en: 'Holiday Greetings',
+            es: 'Felices Fiestas'
         },
         title: {
-            en: 'Focused On Speed, Service & Guest Experience',
-            es: 'Enfocados en la rapidez, el servicio y la experiencia del cliente'
+            en: 'Merry Christmas & Happy New Year!',
+            es: '¡Feliz Navidad y Próspero Año Nuevo!'
         },
         message: {
-            en: 'Our restaurants are committed to delivering consistent quality, fast service, and exceptional guest experiences across every location we operate.',
-            es: 'Nuestros restaurantes se comprometen a ofrecer calidad constante, servicio rápido y experiencias excepcionales para los clientes en cada ubicación que operamos.'
+            en: 'From our ARCS family to yours, we wish you a joyful holiday season filled with happiness, peace, and memorable moments. Thank you to our dedicated teams and communities for another wonderful year.',
+            es: 'De nuestra familia ARCS a la suya, les deseamos unas fiestas llenas de alegría, paz y momentos inolvidables. Gracias a nuestros dedicados equipos y comunidades por otro año maravilloso.'
         },
         location: {
-            en: '',
-            es: ''
+            en: 'Happy Holidays • ARCS Restaurant Management',
+            es: 'Felices Fiestas • ARCS Restaurant Management'
         }
     }
 ]
@@ -501,135 +641,6 @@ function createAnnouncementCard(announcement) {
     return announcementCard;
 }
 
-const locations = [
-    {
-        name: 'Lake Arrowhead',
-        address: '28200 Highway 189',
-        city: 'Lake Arrowhead',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/arPWSH6bPwJi6wqa6'
-    },
-    {
-        name: 'Big Bear',
-        address: '41412 Big Bear Blvd',
-        city: 'Big Bear',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/LydPg8w9toAxDQwP8'
-    },
-    {
-        name: 'Crestline',
-        address: '24078 Lake Drive',
-        city: 'Crestline',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/C4SaZ9YDhYHioUZR9'
-    },
-    {
-        name: 'Highland',
-        address: '27774 Base Line St',
-        city: 'Highland',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/rTmvZhE2LMaLeXwC9'
-    },
-    {
-        name: 'Colton',
-        address: '1201 S Mt Vernon Ave',
-        city: 'Colton',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/EHdUZAuwfXUXEn3t9'
-    },
-    {
-        name: 'Colton',
-        address: '225 W Valley Blvd',
-        city: 'Colton',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/hwgWirjii8KN4nJo9'
-    },
-    {
-        name: 'Riverside',
-        address: '2246 Iowa Ave',
-        city: 'Riverside',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/uxC1C91pxMRzvo6j6'
-    },
-    {
-        name: 'Perris',
-        address: '1675 N Perris Blvd',
-        city: 'Perris',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/sDUTCRPBYtwjt3HH6'
-    },
-    {
-        name: 'Perris',
-        address: '1800 N Perris Blvd',
-        city: 'Perris',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/PZrJVzxJsWwfNBYQ9'
-    },
-    {
-        name: 'Perris',
-        address: '64 E. Ramona Expy',
-        city: 'Perris',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/2hfEWbMcPNuxwpxM9'
-    },
-    {
-        name: 'San Jacinto',
-        address: '611 N. State St',
-        city: 'San Jacinto',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/TUgTz8SJTHqsqYFB9'
-    },
-    {
-        name: 'San Jacinto',
-        address: '1861 S San Jacinto',
-        city: 'San Jacinto',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/emAgTUdn91HCA3Fq7'
-    },
-    {
-        name: 'San Jacinto',
-        address: '528 W Ramona Expy',
-        city: 'San Jacinto',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/aUg784MrvX5327fs6'
-    },
-    {
-        name: 'Hemet',
-        address: '1231 S Sanderson Ave',
-        city: 'Hemet',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/SUjf7DYwwBfheZcg7'
-    },
-    {
-        name: 'Hemet',
-        address: '1855 E Florida Ave',
-        city: 'Hemet',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/tFh4hjzgqzSYNNG36'
-    },
-    {
-        name: 'Hemet',
-        address: '2321 W Florida Ave',
-        city: 'Hemet',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/xxPB1FRwsK7F2gjd9'
-    },
-    {
-        name: 'Hemet',
-        address: '290 W Stetson Ave',
-        city: 'Hemet',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/fQ7zUkbhxdF63Vxw6'
-    },
-    {
-        name: 'Beaumont',
-        address: '1492 2nd St',
-        city: 'Beaumont',
-        state: 'CA',
-        mapLink: 'https://maps.app.goo.gl/1LURw9FmBJYuvZpF7'
-    },
-];
-
 function renderLocations() {
      const locationsGrid = document.querySelector('#locations-grid');
 
@@ -677,6 +688,16 @@ function createLocationCard(location, index) {
         card.appendChild(address);
         card.appendChild(city);
         card.appendChild(link);
+
+        if (location.insideWalmart) {
+            const walmartLabel = document.createElement('span');
+            walmartLabel.className = 'walmart-label';
+
+            walmartLabel.textContent = currentLanguage === 'en'
+            ? 'Inside Walmart'
+            : 'Dentro de Walmart';
+            card.appendChild(walmartLabel);
+        }    
 
     return card;
 }
@@ -800,4 +821,37 @@ function initLanguageToggle() {
         })
 
     })
+}
+
+// Snowfall effect
+
+function initSnowfall() {
+    const snowfall = document.querySelector('.snowfall');
+
+    if (!snowfall) return;
+
+    const currentMonth = new Date().getMonth();
+
+    if (currentMonth !== 11) return;
+
+    const snowflakeCount = 35;
+
+    for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('span');
+
+        snowflake.classList.add('snowflake');
+        snowflake.textContent = '❄';
+
+        snowflake.style.left = `${Math.random() * 100}%`;
+        snowflake.style.fontSize = `${Math.random() * 12 + 6}px`;
+        snowflake.style.animationDuration = `${Math.random() * 10 + 8}s`;
+        snowflake.style.animationDelay = `-${Math.random() * 15}s`;
+
+        snowflake.style.setProperty(
+            '--fall-distance',
+            `${snowfall.clientHeight + 40}px`
+        );
+
+        snowfall.appendChild(snowflake);
+    }
 }

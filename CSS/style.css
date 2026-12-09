@@ -231,6 +231,7 @@ img {
 
 /* Hero */ 
 .hero {
+    position: relative;
     min-height: 100vh;
     background: radial-gradient(circle at top right, rgba(59, 109, 151, 0.35), transparent 35%),
     linear-gradient(135deg, #111214 0%, #1b1c1f 55%, #2a2d33 100%);
@@ -329,6 +330,40 @@ img {
 .hero-card:nth-child(3) {
     margin-left: 4rem;
     animation-delay: 0.8s;
+}
+
+/* Seasonal Snowfall */
+
+.snowfall {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    opacity: 0.7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(var(--fall-distance)) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall {
+        display: none;
+    }
 }
 
 /* Announcement Section */
@@ -501,6 +536,19 @@ img {
 
 .location-link:hover {
     background: #20242b;
+}
+
+/* Walmart label */
+.walmart-label {
+    display: block;
+    width: fit-content;
+    padding: 5px 12px;
+    margin: 10px auto 0;
+    background-color: #e8f1fc;
+    color: #0071ce;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
 }
 
 .reveal,
